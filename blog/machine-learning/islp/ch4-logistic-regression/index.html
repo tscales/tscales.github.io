@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en-us">
+
+<head>
+  <meta http-equiv="X-Clacks-Overhead" content="GNU Terry Pratchett" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Getting to Logistic Regression | Ty Scales</title>
+<meta name="title" content="Getting to Logistic Regression" />
+<meta name="description" content="In Chapter 3 of ISLP we learned how to find the best fitting line to predict outputs for unseen data. Chapter 4 introduces a new type of problem, one where we care less about the output and more about classifying what the output is.
+Linear Regression does not work well for classification problems. A straight line goes on infinitely in two directions. If you classify Y=0 as the color Green, and Y=1 as the color Blue, does that mean -5 is also green, and 10 is also blue?" />
+<meta name="keywords" content="machine-learning," />
+
+
+<meta property="og:url" content="https://tscales.github.io/blog/machine-learning/islp/ch4-logistic-regression/">
+  <meta property="og:site_name" content="Ty Scales">
+  <meta property="og:title" content="Getting to Logistic Regression">
+  <meta property="og:description" content="In Chapter 3 of ISLP we learned how to find the best fitting line to predict outputs for unseen data. Chapter 4 introduces a new type of problem, one where we care less about the output and more about classifying what the output is.
+Linear Regression does not work well for classification problems. A straight line goes on infinitely in two directions. If you classify Y=0 as the color Green, and Y=1 as the color Blue, does that mean -5 is also green, and 10 is also blue?">
+  <meta property="og:locale" content="en_us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="blog">
+    <meta property="article:published_time" content="2026-12-27T18:10:37-08:00">
+    <meta property="article:modified_time" content="2026-12-27T18:10:37-08:00">
+    <meta property="article:tag" content="Machine-Learning">
+
+
+
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Getting to Logistic Regression">
+  <meta name="twitter:description" content="In Chapter 3 of ISLP we learned how to find the best fitting line to predict outputs for unseen data. Chapter 4 introduces a new type of problem, one where we care less about the output and more about classifying what the output is.
+Linear Regression does not work well for classification problems. A straight line goes on infinitely in two directions. If you classify Y=0 as the color Green, and Y=1 as the color Blue, does that mean -5 is also green, and 10 is also blue?">
+
+
+
+
+  <meta itemprop="name" content="Getting to Logistic Regression">
+  <meta itemprop="description" content="In Chapter 3 of ISLP we learned how to find the best fitting line to predict outputs for unseen data. Chapter 4 introduces a new type of problem, one where we care less about the output and more about classifying what the output is.
+Linear Regression does not work well for classification problems. A straight line goes on infinitely in two directions. If you classify Y=0 as the color Green, and Y=1 as the color Blue, does that mean -5 is also green, and 10 is also blue?">
+  <meta itemprop="datePublished" content="2026-12-27T18:10:37-08:00">
+  <meta itemprop="dateModified" content="2026-12-27T18:10:37-08:00">
+  <meta itemprop="wordCount" content="585">
+  <meta itemprop="keywords" content="Machine-Learning">
+<meta name="referrer" content="no-referrer-when-downgrade" />
+
+  <style>
+  body {
+    font-family: Verdana, sans-serif;
+    margin: auto;
+    padding: 20px;
+    max-width: 720px;
+    text-align: left;
+    background-color: #fff;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    line-height: 1.5;
+    color: #444;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  strong,
+  b {
+    color: #222;
+  }
+
+  a {
+    color: #3273dc;
+     
+  }
+
+  .title {
+    text-decoration: none;
+    border: 0;
+  }
+
+  .title span {
+    font-weight: 400;
+  }
+
+  nav a {
+    margin-right: 10px;
+  }
+
+  textarea {
+    width: 100%;
+    font-size: 16px;
+  }
+
+  input {
+    font-size: 16px;
+  }
+
+  content {
+    line-height: 1.6;
+  }
+
+  table {
+    width: 100%;
+  }
+
+  img {
+    max-width: 100%;
+  }
+
+  code {
+    padding: 2px 5px;
+    background-color: #f2f2f2;
+  }
+
+  pre code {
+    color: #222;
+    display: block;
+    padding: 20px;
+    white-space: pre-wrap;
+    font-size: 14px;
+  }
+
+  div.highlight pre {
+    background-color: initial;
+    color: initial;
+  }
+
+  div.highlight code {
+    background-color: unset;
+    color: unset;
+  }
+
+  blockquote {
+    border-left: 1px solid #999;
+    color: #222;
+    padding-left: 20px;
+    font-style: italic;
+  }
+
+  footer {
+    padding: 25px;
+    text-align: center;
+  }
+
+  .helptext {
+    color: #777;
+    font-size: small;
+  }
+
+  .errorlist {
+    color: #eba613;
+    font-size: small;
+  }
+
+   
+  ul.blog-posts {
+    list-style-type: none;
+    padding: unset;
+  }
+
+  ul.blog-posts li {
+    display: flex;
+  }
+
+  ul.blog-posts li span {
+    flex: 0 0 130px;
+  }
+
+  ul.blog-posts li a:visited {
+    color: #8b6fcb;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    body {
+      background-color: #1b1b20;
+      color: #ddd;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    strong,
+    b {
+      color: #eee;
+    }
+
+    a {
+      color: #8cc2dd;
+    }
+
+    code {
+      background-color: #252525;
+    }
+
+    pre code {
+      color: #ddd;
+    }
+
+    blockquote {
+      color: #ccc;
+    }
+
+    textarea,
+    input {
+      background-color: #252525;
+      color: #ddd;
+    }
+
+    .helptext {
+      color: #aaa;
+    }
+  }
+
+</style>
+</head>
+
+<body>
+  <header><a href="/" class="title">
+  <h2>Ty Scales</h2>
+</a>
+<nav><a href="/">Home</a>
+
+
+<a href="/blog">Blog</a>
+
+</nav></header>
+  <main>
+
+<h1>Getting to Logistic Regression</h1>
+<p>
+  <i>
+    <time datetime='2026-12-27' pubdate>
+      27 Dec, 2026
+    </time>
+  </i>
+</p>
+
+<content>
+  <p>In Chapter 3 of ISLP we learned how to find the best fitting line to predict outputs for unseen data. Chapter 4 introduces a new type of problem, one where we care less about the output and more about classifying <em>what</em> the output is.</p>
+<p>Linear Regression does not work well for classification problems. A straight line goes on infinitely in two directions. If you classify Y=0 as the color Green, and Y=1 as the color Blue, does that mean -5 is also green, and 10 is also blue?</p>
+<p>The problem is one of boundaries. We can rephrase the question of classification from &ldquo;Is X blue or green&rdquo; to &ldquo;what is the probability that that X will be classified as blue (Y=1)?&rdquo; This allows us to keep our answer between 0 (not blue) and 1 (blue).</p>
+<p>The authors introduce the logistic function as a means of bounding between zero and one.</p>
+<p>$p(X) = \frac{e^{\beta_0 + \beta_1 X}}{1 + e^{\beta_0 + \beta_1 X}}$</p>
+<p>If you haven&rsquo;t studied probability or calculus, this function looks like a mouth full. A linear function as the exponent of e? A fraction where the denominator is 1 added to the numerator?</p>
+<p>The foundational idea to understand here is how probabilities can be converted to odds, and odds to probabilities. Say you have 2:1 odds. The formula for converting to a probability is</p>
+<p>$\frac{\text{odds in favor}}{\text{odds against + odds in favor}}$</p>
+<p>$\frac{2}{1+2}$</p>
+<p>Do you notice how the odds conversion looks similar to the logistic function? That&rsquo;s not a coincidence! The logistic function is the conversion of the odds $e^{\beta_0 + \beta_1 X}$ to a probability.</p>
+<p>Why are the odds represented as $e^{\beta_0 + \beta_1 X}$? First let&rsquo;s address euler&rsquo;s number <em>e</em>. The answer goes back to the problem of boundaries. Probabilities can be converted to odds with the following formula:</p>
+<p>$\frac{P(X)}{1 - P(X)}$</p>
+<p>Now consider the odds of the following values:</p>
+<p>0.1% = $\frac{0.1}{1-0.1} = 0.1$<br>
+50% = $\frac{0.5}{1-0.5} = 1$<br>
+75% = $\frac{0.75}{1-0.75} = 3$</p>
+<p>Odds have a lower bound of 0, and an upper bound of infinity.</p>
+<p>Now recall that a straight line goes unbounded in both positive and negative directions. Imagine there was a way that odds could go negative, then it could match the same boundaries as a linear equation <em>and</em> be converted to a probability.</p>
+<p>In fact there is a way to represent odds negatively, by taking the natural log of the odds. The natural logrithm asks &ldquo;what power of e produces x?&rdquo;. when we set x as the odds:</p>
+<p>$\ln(0.1) = -2.3025 = e^{0.1}$<br>
+$\ln(1) = 0 = e^0$<br>
+$\ln(3) = 1.0986 = e^{1.0986}$</p>
+<p>and say you want to convert those log odds in to a probability.</p>
+<p>$p(x) = \frac{e^z}{1+e^z}$</p>
+<p>look at that, it&rsquo;s the logisitic function!</p>
+<p>Finally, we use $\beta_0$ and $\beta_1$ as weights to fit the odds line to the data. Let&rsquo;s use a concrete example of the odds of passing a test compared to time spent studying. If you don&rsquo;t study at all, you are left with $Y = \beta_0 + \beta_1 \times 0 = \beta_0$. That tell&rsquo;s use that $\beta_0$ represents the baseline odds, the odds of doing nothing to influence the outcome.</p>
+<p>$\beta_1 X$ acts as a modifier to the baseline. Let&rsquo;s say $\beta_1$ is positive, then each hour studied increases your odds of passing above the baseline.</p>
+<p>Another way to thinking about this is to rewrite the odds $e^{\beta_0 + \beta_1 X}$ as $e^{\beta_0} \times e^{\beta_1 X}$. This shows more clearly that  $\beta_0 X$ is a multiplier of the baseline odds.</p>
+
+</content>
+<p>
+  
+  <a href="https://tscales.github.io/tags/machine-learning/">#Machine-Learning</a>
+  
+</p>
+
+  </main>
+  <footer>Made with <a href="https://github.com/janraasch/hugo-bearblog/">Hugo ʕ•ᴥ•ʔ Bear</a>
+
+<script type="text/javascript"
+  src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
+</script>
+<script type="text/x-mathjax-config">
+MathJax.Hub.Config({
+  tex2jax: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    displayMath: [['$$','$$'], ['\[','\]']],
+    processEscapes: true,
+    processEnvironments: true,
+    skipTags: ['script', 'noscript', 'style', 'textarea', 'pre'],
+    TeX: { equationNumbers: { autoNumber: "AMS" },
+         extensions: ["AMSmath.js", "AMSsymbols.js"] }
+  }
+});
+</script>
+</footer>
+
+    
+</body>
+
+</html>

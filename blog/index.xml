@@ -6,8 +6,15 @@
     <description>Recent content in Blog on Ty Scales</description>
     <generator>Hugo</generator>
     <language>en-us</language>
-    <lastBuildDate>Sun, 27 Dec 2026 13:42:51 -0800</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 18:10:37 -0800</lastBuildDate>
     <atom:link href="https://tscales.github.io/blog/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Getting to Logistic Regression</title>
+      <link>https://tscales.github.io/blog/machine-learning/islp/ch4-logistic-regression/</link>
+      <pubDate>Sun, 27 Dec 2026 18:10:37 -0800</pubDate>
+      <guid>https://tscales.github.io/blog/machine-learning/islp/ch4-logistic-regression/</guid>
+      <description>&lt;p&gt;In Chapter 3 of ISLP we learned how to find the best fitting line to predict outputs for unseen data. Chapter 4 introduces a new type of problem, one where we care less about the output and more about classifying &lt;em&gt;what&lt;/em&gt; the output is.&lt;/p&gt;&#xA;&lt;p&gt;Linear Regression does not work well for classification problems. A straight line goes on infinitely in two directions. If you classify Y=0 as the color Green, and Y=1 as the color Blue, does that mean -5 is also green, and 10 is also blue?&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Mechanics of Merge Games</title>
       <link>https://tscales.github.io/blog/mechanics-of-merge-games/</link>
