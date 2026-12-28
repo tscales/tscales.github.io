@@ -6,8 +6,15 @@
     <description>Recent content in Blog on Ty Scales</description>
     <generator>Hugo</generator>
     <language>en-us</language>
-    <lastBuildDate>Mon, 21 Dec 2026 17:06:14 -0800</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 13:42:51 -0800</lastBuildDate>
     <atom:link href="https://tscales.github.io/blog/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Mechanics of Merge Games</title>
+      <link>https://tscales.github.io/blog/mechanics-of-merge-games/</link>
+      <pubDate>Sun, 27 Dec 2026 13:42:51 -0800</pubDate>
+      <guid>https://tscales.github.io/blog/mechanics-of-merge-games/</guid>
+      <description>&lt;p&gt;The merge game genre is one of the most popular genre&amp;rsquo;s on mobile phones. At the time of writing this, the 4th top grossing game in the Google Play store is a merge game with over 100 Million downloads. Many of these games even include the word &amp;ldquo;merge&amp;rdquo; in their title.&lt;/p&gt;&#xA;&lt;h3 id=&#34;a-simple-merge-game&#34;&gt;A simple merge game&lt;/h3&gt;&#xA;&lt;p&gt;Let&amp;rsquo;s consider a simple merge game with the following rules:&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;There is a fixed grid with N spaces.&lt;/li&gt;&#xA;&lt;li&gt;Any new tile placed on the board starts at rank 1.&lt;/li&gt;&#xA;&lt;li&gt;a tile can be placed in an empty space, or placed (merged) on top of a tile of the same rank r,  producing a new tile of rank r+1. Tiles do not have to be adjacent to be merged.&lt;/li&gt;&#xA;&lt;li&gt;the grid is deadlocked when there are no rank 1 tiles on the board, no empty spaces, and no tiles of the same rank to merge.&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;The base case is a board with exactly 1 space. We can model all of the state spaces, with &lt;code&gt;_&lt;/code&gt; representing an emtpy space.&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Bishops of Nin</title>
       <link>https://tscales.github.io/blog/latin/illyricum-sacrum/volume4/bishops-of-nin/</link>

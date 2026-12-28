@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en-us">
+
+<head>
+  <meta http-equiv="X-Clacks-Overhead" content="GNU Terry Pratchett" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mechanics of Merge Games | Ty Scales</title>
+<meta name="title" content="Mechanics of Merge Games" />
+<meta name="description" content="The merge game genre is one of the most popular genre&rsquo;s on mobile phones. At the time of writing this, the 4th top grossing game in the Google Play store is a merge game with over 100 Million downloads. Many of these games even include the word &ldquo;merge&rdquo; in their title.
+A simple merge game
+Let&rsquo;s consider a simple merge game with the following rules:
+
+There is a fixed grid with N spaces.
+Any new tile placed on the board starts at rank 1.
+a tile can be placed in an empty space, or placed (merged) on top of a tile of the same rank r,  producing a new tile of rank r&#43;1. Tiles do not have to be adjacent to be merged.
+the grid is deadlocked when there are no rank 1 tiles on the board, no empty spaces, and no tiles of the same rank to merge.
+
+The base case is a board with exactly 1 space. We can model all of the state spaces, with _ representing an emtpy space." />
+<meta name="keywords" content="" />
+
+
+<meta property="og:url" content="https://tscales.github.io/blog/mechanics-of-merge-games/">
+  <meta property="og:site_name" content="Ty Scales">
+  <meta property="og:title" content="Mechanics of Merge Games">
+  <meta property="og:description" content="The merge game genre is one of the most popular genre’s on mobile phones. At the time of writing this, the 4th top grossing game in the Google Play store is a merge game with over 100 Million downloads. Many of these games even include the word “merge” in their title.
+A simple merge game Let’s consider a simple merge game with the following rules:
+There is a fixed grid with N spaces. Any new tile placed on the board starts at rank 1. a tile can be placed in an empty space, or placed (merged) on top of a tile of the same rank r, producing a new tile of rank r&#43;1. Tiles do not have to be adjacent to be merged. the grid is deadlocked when there are no rank 1 tiles on the board, no empty spaces, and no tiles of the same rank to merge. The base case is a board with exactly 1 space. We can model all of the state spaces, with _ representing an emtpy space.">
+  <meta property="og:locale" content="en_us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="blog">
+    <meta property="article:published_time" content="2026-12-27T13:42:51-08:00">
+    <meta property="article:modified_time" content="2026-12-27T13:42:51-08:00">
+
+
+
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Mechanics of Merge Games">
+  <meta name="twitter:description" content="The merge game genre is one of the most popular genre’s on mobile phones. At the time of writing this, the 4th top grossing game in the Google Play store is a merge game with over 100 Million downloads. Many of these games even include the word “merge” in their title.
+A simple merge game Let’s consider a simple merge game with the following rules:
+There is a fixed grid with N spaces. Any new tile placed on the board starts at rank 1. a tile can be placed in an empty space, or placed (merged) on top of a tile of the same rank r, producing a new tile of rank r&#43;1. Tiles do not have to be adjacent to be merged. the grid is deadlocked when there are no rank 1 tiles on the board, no empty spaces, and no tiles of the same rank to merge. The base case is a board with exactly 1 space. We can model all of the state spaces, with _ representing an emtpy space.">
+
+
+
+
+  <meta itemprop="name" content="Mechanics of Merge Games">
+  <meta itemprop="description" content="The merge game genre is one of the most popular genre’s on mobile phones. At the time of writing this, the 4th top grossing game in the Google Play store is a merge game with over 100 Million downloads. Many of these games even include the word “merge” in their title.
+A simple merge game Let’s consider a simple merge game with the following rules:
+There is a fixed grid with N spaces. Any new tile placed on the board starts at rank 1. a tile can be placed in an empty space, or placed (merged) on top of a tile of the same rank r, producing a new tile of rank r&#43;1. Tiles do not have to be adjacent to be merged. the grid is deadlocked when there are no rank 1 tiles on the board, no empty spaces, and no tiles of the same rank to merge. The base case is a board with exactly 1 space. We can model all of the state spaces, with _ representing an emtpy space.">
+  <meta itemprop="datePublished" content="2026-12-27T13:42:51-08:00">
+  <meta itemprop="dateModified" content="2026-12-27T13:42:51-08:00">
+  <meta itemprop="wordCount" content="1028">
+<meta name="referrer" content="no-referrer-when-downgrade" />
+
+  <style>
+  body {
+    font-family: Verdana, sans-serif;
+    margin: auto;
+    padding: 20px;
+    max-width: 720px;
+    text-align: left;
+    background-color: #fff;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    line-height: 1.5;
+    color: #444;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  strong,
+  b {
+    color: #222;
+  }
+
+  a {
+    color: #3273dc;
+     
+  }
+
+  .title {
+    text-decoration: none;
+    border: 0;
+  }
+
+  .title span {
+    font-weight: 400;
+  }
+
+  nav a {
+    margin-right: 10px;
+  }
+
+  textarea {
+    width: 100%;
+    font-size: 16px;
+  }
+
+  input {
+    font-size: 16px;
+  }
+
+  content {
+    line-height: 1.6;
+  }
+
+  table {
+    width: 100%;
+  }
+
+  img {
+    max-width: 100%;
+  }
+
+  code {
+    padding: 2px 5px;
+    background-color: #f2f2f2;
+  }
+
+  pre code {
+    color: #222;
+    display: block;
+    padding: 20px;
+    white-space: pre-wrap;
+    font-size: 14px;
+  }
+
+  div.highlight pre {
+    background-color: initial;
+    color: initial;
+  }
+
+  div.highlight code {
+    background-color: unset;
+    color: unset;
+  }
+
+  blockquote {
+    border-left: 1px solid #999;
+    color: #222;
+    padding-left: 20px;
+    font-style: italic;
+  }
+
+  footer {
+    padding: 25px;
+    text-align: center;
+  }
+
+  .helptext {
+    color: #777;
+    font-size: small;
+  }
+
+  .errorlist {
+    color: #eba613;
+    font-size: small;
+  }
+
+   
+  ul.blog-posts {
+    list-style-type: none;
+    padding: unset;
+  }
+
+  ul.blog-posts li {
+    display: flex;
+  }
+
+  ul.blog-posts li span {
+    flex: 0 0 130px;
+  }
+
+  ul.blog-posts li a:visited {
+    color: #8b6fcb;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    body {
+      background-color: #1b1b20;
+      color: #ddd;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    strong,
+    b {
+      color: #eee;
+    }
+
+    a {
+      color: #8cc2dd;
+    }
+
+    code {
+      background-color: #252525;
+    }
+
+    pre code {
+      color: #ddd;
+    }
+
+    blockquote {
+      color: #ccc;
+    }
+
+    textarea,
+    input {
+      background-color: #252525;
+      color: #ddd;
+    }
+
+    .helptext {
+      color: #aaa;
+    }
+  }
+
+</style>
+</head>
+
+<body>
+  <header><a href="/" class="title">
+  <h2>Ty Scales</h2>
+</a>
+<nav><a href="/">Home</a>
+
+
+<a href="/blog">Blog</a>
+
+</nav></header>
+  <main>
+
+<h1>Mechanics of Merge Games</h1>
+<p>
+  <i>
+    <time datetime='2026-12-27' pubdate>
+      27 Dec, 2026
+    </time>
+  </i>
+</p>
+
+<content>
+  <p>The merge game genre is one of the most popular genre&rsquo;s on mobile phones. At the time of writing this, the 4th top grossing game in the Google Play store is a merge game with over 100 Million downloads. Many of these games even include the word &ldquo;merge&rdquo; in their title.</p>
+<h3 id="a-simple-merge-game">A simple merge game</h3>
+<p>Let&rsquo;s consider a simple merge game with the following rules:</p>
+<ul>
+<li>There is a fixed grid with N spaces.</li>
+<li>Any new tile placed on the board starts at rank 1.</li>
+<li>a tile can be placed in an empty space, or placed (merged) on top of a tile of the same rank r,  producing a new tile of rank r+1. Tiles do not have to be adjacent to be merged.</li>
+<li>the grid is deadlocked when there are no rank 1 tiles on the board, no empty spaces, and no tiles of the same rank to merge.</li>
+</ul>
+<p>The base case is a board with exactly 1 space. We can model all of the state spaces, with <code>_</code> representing an emtpy space.</p>
+<pre tabindex="0"><code>(_) &lt;--- beginning state
+(1) &lt;--- add a rank 1 tile
+(2) &lt;--- place a rank 1 tile on top of the existing rank 1 tile, becomes rank 2. 
+</code></pre><p>After 2 moves, the 1 space board is deadlocked. There are no empty spaces to place a new rank 1 tile, and no existing rank 1 tiles to place a new rank 1 tile on top of.</p>
+<p>An important take away here is that when placing new tiles, an empty space can become at most rank 2 before it needs to be merged with an existing tile on the board. Consider when we increae the board size to 2 spaces.</p>
+<p><code>(_,_)</code></p>
+<p>Max out 1 of the tiles by placing a rank 1 piece and then merging 1 on top of it.</p>
+<p><code>(2, _)</code></p>
+<p>The only valid move now is the 1 empty space, and that&rsquo;s <em>exactly</em> like playing the 1 space board.</p>
+<p><code>(2, 2)</code></p>
+<p>now we can&rsquo;t place any more rank 1 tiles, but we can merge the two rank 2 tiles.</p>
+<p><code>(3,_)</code></p>
+<p>Then, following the same rule, the empty tile will max out at 2. This time it results in a deadlock.</p>
+<p><code>(3,2)</code></p>
+<p>The same logic can be applied with the final 2 state board on to a board with 3 spaces.</p>
+<p><code>(_, _, _)</code>,</p>
+<p>We know we can fill two tiles with (3,2)</p>
+<p><code>(3, 2, _)</code></p>
+<p>and we know we can fill an empty tile with 2.</p>
+<p><code>(3, 2, 2)</code></p>
+<p>The 2s merge together to 3, the 3s merge together to 4.</p>
+<p><code>(4, _, _)</code></p>
+<p>With two empty spaces, we can fill in the max of the two state board, resulitng in a deadlock.</p>
+<p><code>(4, 3, 2)</code></p>
+<p>Comparing the final states of each of these 3 boards, a pattern emerges.</p>
+<pre tabindex="0"><code>(2)
+(3,2)
+(4,3,2)
+</code></pre><p>The highest rank for N spaces is N+1, and this holds true as you increase N, because once you&rsquo;ve placed an N+1 ranked tile on the board, You are now playing a sub board of N-1 tiles that can produce at most a max ranked tile of N, and you would need a second tile of rank N+1 to ever get a tile ranked N+2.</p>
+<h3 id="number-of-tiles-needed-to-reach-a-rank">Number of tiles needed to reach a rank.</h3>
+<p>How many rank 1 tiles are needed to get to a rank 5 tile? Starting at 1, another pattern emerges: At each rank, we need two of the previous rank to reach it.</p>
+<pre tabindex="0"><code>rank 1: 1 tile
+rank 2: 2 tiles
+rank 3: 4 tiles
+rank 4: 8 tiles
+rank 5: 16 tiles
+</code></pre><p>For any rank N, the number of rank 1 tiles needed is 2^n-1</p>
+<p>Using this knowledge we can also calculate how many moves it would take to move from one board state to another. How many moves does it take to get from (3,2,1) to the deadlocked state of (4,3,2)? It&rsquo;s the sum of moves for (4,3,2) minus the sum of the current state (3,2,1).</p>
+<p>$(2^{4-1} + 2^{3-1} + 2^{2-1}) - (2^{3-1} + 2^{2-1} + 2^{1-1}) = 14 - 7 = 7$</p>
+<h3 id="introducing-types">Introducing Types</h3>
+<p>Here is a new rule for the game. Each tile drawn now has a type, say, red or blue, and can only be merged with other tiles of the same rank and type. Assume the type of the tile drawn is random, but could be discarded if no valid move exists for it&rsquo;s type exists, but one does for another. This introduces new possibilities for deadlock. For example, we previously found a max rank of 3 on a board with 2 spaces: (3,2). If we place a blue and a red tile on an empty 2 space board (B1, R1), reaching rank 3 is no longer possible. The deadlock happens at (B2, R2). We now have a worst case scneario: the smallest maximum rank in a deadlock board. Can we generalize to find the worst case scenario for any size board N with C colors?</p>
+<p>Take a look at a 1 space board game with 1 color. (B1), the max rank and min rank are the same: 2. Now look at a 2 space board with (B1, R1), The max rank of B1 on the 2 space board is now the same as if we were playing just with blue tiles on a 1 space board. Now try a 3 space board with 3 colors: (B1, R1, G1), again, no rank can reach any higher than 2. Now think about that 3 space board if we omitted one color. (B1, R1, _), We now have enough space to beak past the rank 2 barrier. Therefore, the minimum ranked deadlock board will use all colors available to it, and the board will be divided in to C games of 1 color each.</p>
+<p>Generalized, the Minimum Max Rank is</p>
+<p>$[\frac{N}{C}] + 1$</p>
+<p>Where N is the board size, C is the number of colors, and the division result is rounded up. We add one because our rules allow us to always merge a rank 1 tile when one is present on the board.</p>
+<p>This means a 10 space board with 3 color types will at minimum have a rank 5 tile when deadlocked.</p>
+
+</content>
+<p>
+  
+</p>
+
+  </main>
+  <footer>Made with <a href="https://github.com/janraasch/hugo-bearblog/">Hugo ʕ•ᴥ•ʔ Bear</a>
+
+<script type="text/javascript"
+  src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
+</script>
+<script type="text/x-mathjax-config">
+MathJax.Hub.Config({
+  tex2jax: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    displayMath: [['$$','$$'], ['\[','\]']],
+    processEscapes: true,
+    processEnvironments: true,
+    skipTags: ['script', 'noscript', 'style', 'textarea', 'pre'],
+    TeX: { equationNumbers: { autoNumber: "AMS" },
+         extensions: ["AMSmath.js", "AMSsymbols.js"] }
+  }
+});
+</script>
+</footer>
+
+    
+</body>
+
+</html>
